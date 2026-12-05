@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Une petite page à découvrir en scannant ce QR code.">
+  <title>Une surprise t'attend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="public-page">
+  <main class="page-shell">
+    <div class="topline"><span class="sparkle">✳</span><span>UNE PETITE SURPRISE</span><span class="sparkle">✳</span></div>
+    <section class="hero-card">
+      <div class="eyebrow" id="eyebrow">TU AS SCANNÉ. BIEN JOUÉ.</div>
+      <h1 id="site-title">Bienvenue dans<br><span>mon petit univers.</span></h1>
+      <p class="lead" id="site-subtitle">Ce QR code cache quelque chose. Et le contenu peut changer à tout moment…</p>
+      <div id="media-wrap" class="media-wrap hidden">
+        <img id="site-image" alt="" class="hero-image">
+        <div id="video-wrap" class="video-wrap hidden"><a id="video-link" class="text-link" target="_blank" rel="noopener">▶ Regarder la vidéo</a></div>
+      </div>
+      <div class="message-panel">
+        <div class="message-label"><span class="dot"></span> MESSAGE DU MOMENT</div>
+        <p id="site-message">Tu es au bon endroit. Repasse de temps en temps : je peux changer cette page quand je veux.</p>
+      </div>
+      <a id="action-link" class="primary-button hidden" target="_blank" rel="noopener"><span id="button-label">Découvrir</span><span aria-hidden="true">↗</span></a>
+      <div class="footer-note"><span>Fait avec un peu de malice</span><span>✦</span></div>
+    </section>
+    <p class="bottom-note">LE QR CODE RESTE LE MÊME. LE CONTENU, LUI, PEUT CHANGER.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
