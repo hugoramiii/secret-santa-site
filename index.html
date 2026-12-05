@@ -1,36 +1,206 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="Une petite page à découvrir en scannant ce QR code.">
-  <title>Une surprise t'attend</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Santa - Édition Spéciale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --accent-red: #ef4444;
+      --accent-gold: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg-color) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+    }
+
+    /* Animation légère de flocons en arrière-plan */
+    .snow-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      background-image: radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                        radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                        radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0));
+      background-size: 200px 200px;
+      animation: snow 10s linear infinite;
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    @keyframes snow {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 200px; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* En-tête */
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent-red), #b91c1c);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 1rem;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #fff, var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Grille des médias (Photos & Vidéos) */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .media-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .media-card img, 
+    .media-card video {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 450px;
+      object-fit: cover;
+    }
+
+    .caption {
+      padding: 1.2rem;
+    }
+
+    .caption h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--accent-gold);
+    }
+
+    .caption p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
 </head>
-<body class="public-page">
-  <main class="page-shell">
-    <div class="topline"><span class="sparkle">✳</span><span>UNE PETITE SURPRISE</span><span class="sparkle">✳</span></div>
-    <section class="hero-card">
-      <div class="eyebrow" id="eyebrow">TU AS SCANNÉ. BIEN JOUÉ.</div>
-      <h1 id="site-title">Bienvenue dans<br><span>mon petit univers.</span></h1>
-      <p class="lead" id="site-subtitle">Ce QR code cache quelque chose. Et le contenu peut changer à tout moment…</p>
-      <div id="media-wrap" class="media-wrap hidden">
-        <img id="site-image" alt="" class="hero-image">
-        <div id="video-wrap" class="video-wrap hidden"><a id="video-link" class="text-link" target="_blank" rel="noopener">▶ Regarder la vidéo</a></div>
+<body>
+
+  <div class="snow-bg"></div>
+
+  <div class="container">
+    <!-- EN-TÊTE : Modifie le titre et le message ici -->
+    <header>
+      <span class="badge">🎄 Dossier Top Secret</span>
+      <h1>La Preuve en Images</h1>
+      <p class="subtitle">Tu pensais vraiment que le Père Noël allait oublier ce moment ? Voici les dossiers compromettants...</p>
+    </header>
+
+    <!-- GALERIE : C'est ici que tu ajoutes tes photos et vidéos -->
+    <div class="media-grid">
+
+      <!-- BLOC 1 : EXEMPLE DE PHOTO -->
+      <div class="media-card">
+        <img src="photo1.jpg" alt="Souvenir Secret Santa">
+        <div class="caption">
+          <h3>Dossier #01 : Le flagrant délit</h3>
+          <p>Une photo vaut mille mots. Joyeux Noël !</p>
+        </div>
       </div>
-      <div class="message-panel">
-        <div class="message-label"><span class="dot"></span> MESSAGE DU MOMENT</div>
-        <p id="site-message">Tu es au bon endroit. Repasse de temps en temps : je peux changer cette page quand je veux.</p>
+
+      <!-- BLOC 2 : EXEMPLE DE VIDÉO -->
+      <div class="media-card">
+        <video controls playsinline poster="miniature.jpg">
+          <source src="video1.mp4" type="video/mp4">
+          Ton téléphone ne peut pas lire cette vidéo.
+        </video>
+        <div class="caption">
+          <h3>Dossier #02 : La vidéo exclusive</h3>
+          <p>Monte le son avant de lancer la lecture...</p>
+        </div>
       </div>
-      <a id="action-link" class="primary-button hidden" target="_blank" rel="noopener"><span id="button-label">Découvrir</span><span aria-hidden="true">↗</span></a>
-      <div class="footer-note"><span>Fait avec un peu de malice</span><span>✦</span></div>
-    </section>
-    <p class="bottom-note">LE QR CODE RESTE LE MÊME. LE CONTENU, LUI, PEUT CHANGER.</p>
-  </main>
-  <script type="module" src="./app.js"></script>
+
+      <!-- POUR AJOUTER UNE PHOTO, COPIE-COLLE CE BLOC EN DESSOUS :
+      <div class="media-card">
+        <img src="NOM_DE_TA_PHOTO.jpg" alt="Description">
+        <div class="caption">
+          <h3>Titre de la photo</h3>
+          <p>Petit commentaire drôle ici.</p>
+        </div>
+      </div>
+      -->
+
+    </div>
+
+    <footer>
+      Mis à jour en direct depuis l'atelier du Père Noël 🎅
+    </footer>
+  </div>
+
 </body>
 </html>
